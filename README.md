@@ -15,3 +15,5 @@ search:
 ```
 
 在站点 _config.keafmd.yml 配置 name、intro、avatar、github 和 projects。每个项目提供 name、text、url、tech。导航使用 archives、projects、photo、link、author，另支持 tags、categories、photo、reading、reprinted。除归档外需在 source 下建立对应页面。使用站点的 Hexo 命令构建预览。
+
+在站点 `_config.keafmd.yml` 设置 `icp` 可在全站页脚居中显示备案号并链接到工信部备案系统。

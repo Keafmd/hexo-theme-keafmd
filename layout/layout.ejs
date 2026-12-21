@@ -10,6 +10,8 @@
 <a class="<%= (to?page.path.startsWith(to+'/'):is_home())?'active':'' %>" href="<%= url_for('/'+(to?to+'/':'')) %>"><%= label %></a><% } %></nav>
 <div class="actions"><button id="find" aria-label="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><button id="mode" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></button></div></div></header>
 <main class="wrap"><%- body %></main>
-<footer class="wrap">© <%= new Date().getFullYear() %> <%= brand %> · Hexo <a href="#">回到顶部 ↑</a></footer>
+<footer class="wrap">© <%= new Date().getFullYear() %> <%= brand %> · Hexo <a href="#">回到顶部 ↑</a><% if (theme.icp) { %>
+  <div class="filing"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer"><%= theme.icp %></a></div>
+<% } %></footer>
 <dialog data-url="<%= url_for('/search.json') %>"><form method="dialog"><input type="search" placeholder="搜索文章标题、标签或正文" aria-label="搜索" autofocus><button>关闭</button></form><section></section></dialog>
 </body></html>
