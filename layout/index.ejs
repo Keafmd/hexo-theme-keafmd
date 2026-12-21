@@ -1,7 +1,11 @@
 <% if(is_home() && page.current===1){ %>
-<section class="hero"><div><small>DEVELOPER JOURNAL</small><h1>你好，我是 <em><%= theme.name %></em></h1><p><%= theme.intro %></p><div class="links"><a class="solid" href="<%= url_for('/archives/') %>">浏览文章 <span>→</span></a><% if(theme.github){ %><a href="<%= theme.github %>">GitHub ↗</a><% } %></div></div></section>
+<section class="hero">
+  <% if(theme.cover){ %><img class="cover" src="<%= url_for(theme.cover) %>" alt="" fetchpriority="high"><% } %>
+  <div><h1><%= config.title %></h1><p><%= config.subtitle || theme.intro %></p></div>
+  <a href="#latest" aria-label="跳到最新文章"><svg viewBox="0 0 24 24"><path d="m4 8 8 8 8-8"/></svg></a>
+</section>
 <% } %>
-<div class="columns"><section><div class="heading"><h2><%= page.tag||page.category||(is_home()?'最新文章':'文章归档') %></h2><a href="<%= url_for('/categories/') %>">分类 ↗</a></div>
+<div class="columns" id="latest"><section><div class="heading"><h2><%= page.tag||page.category||(is_home()?'最新文章':'文章归档') %></h2><a href="<%= url_for('/categories/') %>">分类 ↗</a></div>
 <% page.posts.each(post=>{const text=strip_html(post.excerpt||post.content||'').replace(/\s+/g,' ').trim(); %>
 <a class="row" href="<%= url_for(post.path) %>"><small><%= date(post.date,'YYYY.MM.DD') %>　<em><%= post.tags.map(t=>t.name).slice(0,3).join(' · ') %></em></small><h3><%= post.title %></h3><% if(is_home()){ %><p><%= text.replace(post.title,'').trim().slice(0,125) %></p><% } %></a><% }) %>
 <div class="pages"><%- paginator({prev_text:'←',next_text:'→'}) %></div></section>

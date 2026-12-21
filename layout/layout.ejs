@@ -5,7 +5,7 @@
 <% if(theme.avatar){ %><link rel="icon" href="<%= theme.avatar %>"><% } %>
 <script>try{document.documentElement.dataset.mode=localStorage.mode||'light'}catch{}</script>
 <link rel="stylesheet" href="<%= url_for('/field.css') %>"><script defer src="<%= url_for('/field.js') %>"></script></head>
-<body><header><div class="wrap bar"><a class="brand" href="<%= url_for('/') %>"><% if(theme.avatar){ %><img src="<%= theme.avatar %>" alt=""><% } %><%= brand %><b>.</b></a>
+<body class="<%= is_home() && page.current===1 ? 'cover-page' : '' %>"><header><div class="wrap bar"><a class="brand" href="<%= url_for('/') %>"><% if(theme.avatar){ %><img src="<%= theme.avatar %>" alt=""><% } %><%= brand %><b>.</b></a>
 <nav><% for(const [to,label] of [['','首页'],['archives','文章'],['projects','项目'],['photo','相册'],['link','导航'],['author','关于']]){ %>
 <a class="<%= (to?page.path.startsWith(to+'/'):is_home())?'active':'' %>" href="<%= url_for('/'+(to?to+'/':'')) %>"><%= label %></a><% } %></nav>
 <div class="actions"><button id="find" aria-label="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><button id="mode" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></button></div></div></header>
