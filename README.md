@@ -1,0 +1,17 @@
+# Keafmd
+
+中文 Hexo 主题，使用 EJS、CSS 和原生 JavaScript，包含山林插画、文章归档、项目列表、深色模式和本地搜索。
+
+## 安装
+
+在 Hexo 根目录执行 `git clone https://github.com/Keafmd/hexo-theme-keafmd.git themes/keafmd`，安装 hexo-renderer-ejs 和 hexo-generator-search。在站点 _config.yml 中设置：
+
+```yaml
+theme: keafmd
+search:
+  path: search.json
+  field: post
+  content: true
+```
+
+在站点 _config.keafmd.yml 配置 name、intro、avatar、github 和 projects。每个项目提供 name、text、url、tech。导航使用 archives、projects、photo、link、author，另支持 tags、categories、photo、reading、reprinted。除归档外需在 source 下建立对应页面。使用站点的 Hexo 命令构建预览。

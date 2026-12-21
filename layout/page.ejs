@@ -1,0 +1,6 @@
+<% const slug=page.path.split('/')[0], names={projects:'项目',author:'关于我',link:'资源导航',heart:'随心语',photo:'相册',reading:'阅读',reprinted:'转载说明',tags:'标签',categories:'分类',article:'文章',about:'关于',other:'其他'}; %>
+<div class="columns detail"><article><small><%= is_post()?date(page.date,'YYYY.MM.DD'):theme.name %></small><h1><%= is_post()?page.title:names[slug]||page.title %></h1>
+<% if(slug==='projects'){ %><%- partial('projects') %><% } else if(['tags','categories'].includes(slug)){ %><div class="tags"><% site[slug].each(t=>{ %><a href="<%= url_for(t.path) %>"><%= t.name %> · <%= t.length %></a><% }) %></div><% } %>
+<div class="prose"><%- page.content %></div>
+<% for(const n of [page.prev,page.next]){ if(n){ %><a class="row" href="<%= url_for(n.path) %>">→ <%= n.title %></a><% }} %></article>
+<aside><% if(is_post()){ %><h2>文章目录</h2><%- toc(page.content,{list_number:false}) %><% } %><h2>更多内容</h2><div class="tags"><% for(const key of ['photo','projects','tags','categories']){ %><a href="<%= url_for('/'+key+'/') %>"><%= names[key] %></a><% } %></div></aside></div>
