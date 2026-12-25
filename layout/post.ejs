@@ -1,1 +1,29 @@
-<%- partial('page') %>
+<% const r=readingData(page), outline=toc(r.html,{list_number:false}) %>
+<div class="read-meter" aria-hidden="true"></div>
+<div class="columns detail reading">
+<article>
+  <small class="byline"><time datetime="<%= page.date.toISOString() %>"><%= date(page.date,'YYYY.MM.DD') %></time> · <%= r.count.toLocaleString('zh-CN') %> 字 · 约 <%= r.minutes %> 分钟</small>
+  <h1 <%- r.anchor %>><%= page.title %></h1>
+  <% if(outline){ %><details class="mobile-outline"><summary>文章目录</summary><%- outline %></details><% } %>
+  <div class="prose"><%- r.html %></div>
+  <section class="credit">
+    <button type="button" data-cite>复制出处</button>
+    <strong>版权与转载</strong>
+    <p><span class="writer"><%= page.author||config.author %></span> · <a href="<%= page.permalink %>">原文链接</a> · <a href="<%= url_for('/reprinted/') %>">转载说明</a></p>
+    <p>引用请注明出处，第三方内容的权利归原作者所有。</p>
+  </section>
+  <% if(r.related.length){ %><section class="related"><h2>相关阅读</h2>
+    <% for(const p of r.related){ %><a class="row" href="<%= url_for(p.path) %>"><%= p.title %> ↗</a><% } %>
+  </section><% } %>
+  <div class="neighbors"><% for(const [n,label] of [[page.prev,'上一篇'],[page.next,'下一篇']]){ if(n){ %>
+    <a href="<%= url_for(n.path) %>"><small><%= label %></small><br><%= n.title %></a>
+  <% }} %></div>
+</article>
+<aside>
+  <% if(outline){ %><h2>文章目录</h2><%- outline %><% } %>
+  <div class="tags"><% page.tags.each(t=>{ %><a href="<%= url_for(t.path) %>"><%= t.name %></a><% }) %></div>
+  <a href="<%= url_for('/archives/') %>">全部文章 →</a>
+</aside>
+</div>
+<dialog class="zoom" aria-label="图片预览"><button aria-label="关闭图片">×</button><img alt=""></dialog>
+<script defer src="<%= url_for('/reading.js') %>"></script>
