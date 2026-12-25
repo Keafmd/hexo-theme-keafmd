@@ -1,0 +1,13 @@
+<section class="toolbox">
+  <h1><%= page.title %></h1>
+  <div class="tool-grid">
+    <% for (const tool of theme.tools || []) { %>
+      <a class="tool-card" href="<%= url_for(tool.path) %>">
+        <small><%= tool.category %></small>
+        <h2><%= tool.name %> · <%= tool.title %></h2>
+        <p><%= tool.description %></p>
+        <span><%= tool.note %><strong>打开工具 →</strong></span>
+      </a>
+    <% } %>
+  </div>
+</section>

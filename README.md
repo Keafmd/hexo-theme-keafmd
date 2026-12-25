@@ -27,3 +27,7 @@ search:
 `scripts/reading.js` 在构建时整理旧文章标题和高亮，按每分钟 300 个汉字或 160 个英文单词估算阅读时间（含代码），按共同标签和分类推荐最多 3 篇文章。无匹配时保留上下篇导航。
 
 `source/reading.js` 提供进度条、目录定位、图片预览和复制操作。剪贴板写入需要 HTTPS 或本地开发环境，失败时会选中内容供手动复制。
+
+## 工具箱
+
+在站点配置 tools 列表后，顶部导航显示「工具」。创建 `source/tools/index.md`，指定 `layout: toolbox` 和页面标题。每项配置 name、title、category、description、note 和 path。使用独立网页时可在站点配置中将 `tools/*/**` 加入 skip_render。
